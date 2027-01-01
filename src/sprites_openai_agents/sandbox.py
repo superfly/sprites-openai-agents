@@ -72,10 +72,6 @@ from agents.sandbox.session.pty_types import (
     resolve_pty_write_yield_time_ms,
     truncate_text_by_tokens,
 )
-from agents.sandbox.session.runtime_helpers import (
-    RESOLVE_WORKSPACE_PATH_HELPER,
-    RuntimeHelperScript,
-)
 from agents.sandbox.snapshot import SnapshotBase
 from agents.sandbox.util import UnsafeTarMemberError, validate_tarfile
 from agents.sandbox.workspace_paths import coerce_posix_path, posix_path_as_path, sandbox_path_str
@@ -634,9 +630,6 @@ class SpritesSandboxSession(BaseSandboxSession):
             )
 
     # ----- BaseSandboxSession overrides -----
-
-    def _runtime_helpers(self) -> tuple[RuntimeHelperScript, ...]:
-        return (RESOLVE_WORKSPACE_PATH_HELPER,)
 
     async def _validate_path_access(self, path: Path | str, *, for_write: bool = False) -> Path:
         return await self._validate_remote_path_access(path, for_write=for_write)
